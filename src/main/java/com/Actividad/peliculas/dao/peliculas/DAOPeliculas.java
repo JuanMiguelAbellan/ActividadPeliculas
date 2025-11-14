@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface DAOPeliculas {
     List<Pelicula> get();
-    void inserta(Pelicula pelicula);
-
+    List<Pelicula> inserta(Pelicula pelicula);
+    List<Pelicula> actualiza(int id, String nombre, double duracion);
+    List<Pelicula> elimina(int id, String nombre);
 }

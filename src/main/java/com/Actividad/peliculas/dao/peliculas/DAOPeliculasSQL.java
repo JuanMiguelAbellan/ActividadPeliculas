@@ -29,7 +29,7 @@ public class DAOPeliculasSQL implements DAOPeliculas{
     }
 
     @Override
-    public void inserta(Pelicula pelicula) {
+    public List<Pelicula> inserta(Pelicula pelicula) {
         String query = "insert into peliculas values(?, ?)";
         try {
             PreparedStatement statement = DBConnector.getInstance().prepareStatement(query);
@@ -39,5 +39,36 @@ public class DAOPeliculasSQL implements DAOPeliculas{
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        return get();
+    }
+
+    @Override
+    public List<Pelicula> actualiza(int id, String nombre, double duracion) {
+        String query = "update pelicula set nombre_pelicula = ?, duracion= ? where id_pelicula = ?";
+        try {
+            PreparedStatement statement = DBConnector.getInstance().prepareStatement(query);
+            statement.setString(1, nombre);
+            statement.setDouble(2, duracion);
+            statement.setInt(3, id);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return get();
+    }
+
+    @Override
+    public List<Pelicula> elimina(int id, String nombre) {
+        String query = "delete from pelicula where id = ?";
+        try {
+            PreparedStatement statement = DBConnector.getInstance().prepareStatement(query);
+            statement.setInt(1, id);
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return get();
     }
 }

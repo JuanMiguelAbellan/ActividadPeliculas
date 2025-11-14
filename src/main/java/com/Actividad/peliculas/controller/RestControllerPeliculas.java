@@ -1,8 +1,10 @@
 package com.Actividad.peliculas.controller;
 
 import com.Actividad.peliculas.dao.DAOFactory;
+import com.Actividad.peliculas.dao.peliculas.DAOPeliculas;
 import com.Actividad.peliculas.dao.usuarios.DAOUsuarios;
 import com.Actividad.peliculas.entidades.ListaPeliculas;
+import com.Actividad.peliculas.entidades.Pelicula;
 import com.Actividad.peliculas.entidades.Usuario;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,31 +13,23 @@ import java.util.List;
 @RestController
 public class RestControllerPeliculas {
 
-    @GetMapping("/usuarios")
-    public List<Usuario> listaUsuarios(){
-        List<Usuario> list = DAOFactory.getInstance().getDaoUsuarios().get();
-
-        return  list;
+    @GetMapping("/usuario/{id}/peliculas")
+    public List<Pelicula> getPeliculas(@PathVariable int id){
+        return DAOFactory.getInstance().getDaoPeliculas().get();
     }
 
-    @PostMapping("/usuarios")
-    public List<Usuario> insertaUsuario(@RequestBody int id, @RequestBody String nombre, @RequestBody ListaPeliculas listaPeliculas){
-        Usuario usuarioNuevo = new Usuario(id, nombre);
-        usuarioNuevo.añadirLista(listaPeliculas);
-        DAOFactory.getInstance().getDaoUsuarios().inserta(usuarioNuevo);
-        List<Usuario> list = DAOFactory.getInstance().getDaoUsuarios().get();
-
-        return  list;
+    @PostMapping("/usuario/{id}/peliculas")
+    public List<Pelicula> insertPelicula(@PathVariable int id, @RequestBody String nombre, @RequestBody double duracion){
+        return DAOFactory.getInstance().getDaoPeliculas().inserta(new Pelicula(id, nombre, duracion));
     }
 
-    @PutMapping("/usuarios/${id}")
-    public Usuario actualizarUsuario(@PathVariable int id, @RequestBody String nombre, @RequestBody ListaPeliculas listaPeliculas){
-        Usuario usuarioActualizado = new Usuario(id, nombre);
-        usuarioActualizado.añadirLista(listaPeliculas);
+    @PutMapping("/usuario/{id}/peliculas/{nombre}")
+    public List<Pelicula> updatePelicula(@PathVariable int id, @PathVariable String nombre, @RequestBody double duracion){
+        return DAOFactory.getInstance().getDaoPeliculas().actualiza(id, nombre, duracion);
+    }
 
-        //falta añadair metodo que que actualice
-        //Usuario usuarioActualizado = DAOFactory.getInstance().getDaoUsuarios().actualizaUsuario(id, nombre)
-        usuarioActualizado.añadirLista(listaPeliculas);
-        return usuarioActualizado;
+    @DeleteMapping("/usuario/{id}/peliculas/{nombre}")
+    public List<Pelicula> deletePelicula(@PathVariable int id, @PathVariable String nombre){
+        return DAOFactory.getInstance().getDaoPeliculas().elimina(id, nombre);
     }
 }
