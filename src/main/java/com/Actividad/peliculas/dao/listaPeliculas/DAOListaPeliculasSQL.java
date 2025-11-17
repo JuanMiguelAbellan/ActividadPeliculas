@@ -5,10 +5,32 @@ import com.Actividad.peliculas.entidades.ListaPeliculas;
 import com.Actividad.peliculas.entidades.Pelicula;
 
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 
 public class DAOListaPeliculasSQL implements DAOListaPeliculas{
+
+    //Que devuelve?
+    public void getUsuario(int idPelicula){
+        String query = "select * from lista_peliculas where  id_usuario = ?";
+
+        try {
+            PreparedStatement statement = DBConnector.getInstance().prepareStatement(query);
+            statement.setInt(1, idPelicula);
+            ResultSet rs = statement.executeQuery();
+            while (rs.next()){
+
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    //Que devuelve?
+    public void getPelicula(int idUsuaurio){
+
+    }
 
     @Override
     public void elimina(String nombre) {

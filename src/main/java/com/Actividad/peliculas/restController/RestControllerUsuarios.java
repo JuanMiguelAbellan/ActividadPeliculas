@@ -1,4 +1,4 @@
-package com.Actividad.peliculas.controller.restController;
+package com.Actividad.peliculas.restController;
 
 import com.Actividad.peliculas.dao.DAOFactory;
 import com.Actividad.peliculas.entidades.ListaPeliculas;

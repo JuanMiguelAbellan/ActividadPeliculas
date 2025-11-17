@@ -1,10 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <title>Peliculas</title>
 </head>
 <body>
-$END$
+<div th:text = "~{fragments/nav}"></div>
+<table>
+    <thead>
+        <th>Usuario</th>
+        <th>Pelicula</th>
+        <th>Acciones</th>
+    </thead>
+    <tbody>
+        <tr>
+            <td></td>
+            <td></td>
+            <td><a>Ver mas</a></td>
+        </tr>
+    </tbody>
+</table>
 </body>
 </html>
