@@ -1,11 +1,7 @@
-package com.Actividad.peliculas.controller;
+package com.Actividad.peliculas.controller.restController;
 
 import com.Actividad.peliculas.dao.DAOFactory;
-import com.Actividad.peliculas.dao.peliculas.DAOPeliculas;
-import com.Actividad.peliculas.dao.usuarios.DAOUsuarios;
-import com.Actividad.peliculas.entidades.ListaPeliculas;
 import com.Actividad.peliculas.entidades.Pelicula;
-import com.Actividad.peliculas.entidades.Usuario;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
